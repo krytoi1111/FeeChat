@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-ink-900 text-white font-sans antialiased;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(91, 33, 182, 0.18), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(30, 58, 138, 0.12), transparent),
+      #0B0B0B;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  ::selection {
+    @apply bg-brand-violet/40 text-white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08];
+  }
+  .glass-strong {
+    @apply bg-white/[0.07] backdrop-blur-2xl border border-white/[0.12];
+  }
+  .nav-solid {
+    @apply bg-ink-900 border-t border-white/[0.08];
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           bg-gradient-to-r from-brand-violet to-brand-purple
+           text-white font-medium text-sm
+           transition-all duration-200
+           hover:shadow-lg hover:shadow-brand-violet/25 hover:brightness-110
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl
+           text-gray-300 font-medium text-sm
+           transition-all duration-200
+           hover:bg-white/[0.06] hover:text-white
+           active:scale-[0.98];
+  }
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl
+           bg-white/[0.04] border border-white/[0.08]
+           text-white placeholder-gray-500 text-sm
+           transition-all duration-200
+           focus:outline-none focus:border-brand-violet/50 focus:bg-white/[0.06]
+           focus:ring-2 focus:ring-brand-violet/20;
+  }
+  .card {
+    @apply glass rounded-2xl;
+  }
+}
+
+/* Bolt badge repositioning — move above bottom nav on mobile */
+@media (max-width: 767px) {
+  a[href*="bolt.new"][target="_blank"]:last-child,
+  div[class*="bolt"]:last-child,
+  iframe[src*="bolt"] {
+    bottom: 60px !important;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 1000px 100%;
+  @apply animate-shimmer;
+}

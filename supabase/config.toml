@@ -1,0 +1,20 @@
+[functions.register]
+verify_jwt = false
+
+[functions.login]
+verify_jwt = false
+
+[functions.admin]
+verify_jwt = false
+
+[functions.community-manage]
+verify_jwt = false
+
+[functions.frame-action]
+verify_jwt = false
+
+[functions.chat-action]
+verify_jwt = false
+
+[functions.push-notify]
+verify_jwt = true
