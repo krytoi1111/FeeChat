@@ -369,7 +369,7 @@ export function FeelsPage({ navigate }: { navigate: (path: string) => void }) {
   };
 
   return (
-    <div className="h-[calc(100dvh-3.5rem)] relative bg-black">
+    <div className="h-full relative bg-black">
       {loading ? (
         <div className="h-full flex items-center justify-center">
           <Loader2 size={32} className="animate-spin text-brand-violet" />
@@ -388,7 +388,7 @@ export function FeelsPage({ navigate }: { navigate: (path: string) => void }) {
       ) : (
         <div
           ref={containerRef}
-          className="h-full overflow-y-auto snap-y snap-mandatory scrollbar-hide"
+          className="h-full overflow-y-auto snap-y snap-mandatory scrollbar-hide [overscroll-behavior:contain]"
         >
           {feels.map((feel, idx) => (
             <div key={feel.id} data-idx={idx} className="h-full w-full">
@@ -398,11 +398,11 @@ export function FeelsPage({ navigate }: { navigate: (path: string) => void }) {
         </div>
       )}
 
-      {/* Floating add button */}
+      {/* Floating add button — pinned to the top so it never covers video actions */}
       {user && !loading && (
         <button
           onClick={() => setUploadOpen(true)}
-          className="absolute bottom-20 right-4 z-30 w-13 h-13 px-4 py-3.5 rounded-full bg-gradient-to-br from-brand-violet to-brand-purple text-white shadow-2xl flex items-center gap-2 font-semibold text-sm hover:scale-105 transition-transform"
+          className="absolute top-3 right-4 z-30 px-4 py-2.5 rounded-full bg-gradient-to-br from-brand-violet to-brand-purple text-white shadow-2xl flex items-center gap-2 font-semibold text-sm hover:scale-105 transition-transform"
         >
           <Upload size={18} /> {t('feels.add')}
         </button>

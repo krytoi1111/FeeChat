@@ -93,6 +93,8 @@ export function Layout({ route, navigate, children }: LayoutProps) {
     navigate('/');
   };
 
+  const isStatic = route.path === 'feels' || route.path === 'chat';
+
   return (
     <div className="min-h-screen flex">
       <PushNotifications profile={profile} />
@@ -240,18 +242,28 @@ export function Layout({ route, navigate, children }: LayoutProps) {
       </nav>
 
       {/* Main Content */}
-      <main className="flex-1 md:ml-64 lg:ml-72 pt-14 md:pt-0 min-h-screen pb-20 md:pb-0">
-        <div className="max-w-2xl mx-auto px-4 py-6">
-          {children}
-          <footer className="mt-8 pt-6 border-t border-white/[0.06] text-center">
-            <a
-              href="#/privacy"
-              className="text-xs text-gray-600 hover:text-brand-violet transition-colors underline"
-            >
-              Политика конфиденциальности
-            </a>
-          </footer>
-        </div>
+      <main
+        className={
+          isStatic
+            ? 'flex-1 md:ml-64 lg:ml-72 pt-14 md:pt-0 h-[100dvh] overflow-hidden'
+            : 'flex-1 md:ml-64 lg:ml-72 pt-14 md:pt-0 min-h-screen pb-20 md:pb-0'
+        }
+      >
+        {isStatic ? (
+          <div className="max-w-2xl mx-auto h-full">{children}</div>
+        ) : (
+          <div className="max-w-2xl mx-auto px-4 py-6">
+            {children}
+            <footer className="mt-8 pt-6 border-t border-white/[0.06] text-center">
+              <a
+                href="#/privacy"
+                className="text-xs text-gray-600 hover:text-brand-violet transition-colors underline"
+              >
+                Политика конфиденциальности
+              </a>
+            </footer>
+          </div>
+        )}
       </main>
     </div>
   );

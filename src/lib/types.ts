@@ -252,7 +252,17 @@ export interface CallSignal {
   id: string;
   conversation_id: string;
   sender_id: string;
-  type: 'offer' | 'answer' | 'ice' | 'accept' | 'end' | 'reject' | 'timeout';
+  type: 'offer' | 'answer' | 'ice' | 'accept' | 'end' | 'reject' | 'timeout' | 'switch' | 'video';
+  payload: Record<string, unknown>;
+  created_at: string;
+}
+
+export interface GroupCallSignal {
+  id: string;
+  call_id: string;
+  sender_id: string;
+  target_id: string | null;
+  type: 'invite' | 'accept' | 'decline' | 'offer' | 'answer' | 'ice' | 'video' | 'leave' | 'end';
   payload: Record<string, unknown>;
   created_at: string;
 }

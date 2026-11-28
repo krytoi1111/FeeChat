@@ -866,7 +866,7 @@ export function ChatPage({ conversationId, recipientUsername, navigate }: ChatPa
   const canSend = !!(text.trim() || selectedImages.length > 0);
 
   return (
-    <div className="flex flex-col animate-fade-in" style={{ height: 'calc(100dvh - 3.5rem)', minHeight: 0 }}>
+    <div className="flex flex-col h-full min-h-0 animate-fade-in">
       {/* Header */}
       <div className="flex items-center gap-3 px-3 py-3 glass-strong border-b border-white/[0.06] flex-shrink-0 relative z-20 overflow-visible">
         <button
@@ -953,7 +953,7 @@ export function ChatPage({ conversationId, recipientUsername, navigate }: ChatPa
       <div
         ref={scrollContainerRef}
         onScroll={handleScroll}
-        className="flex-1 overflow-y-auto px-3 py-4 space-y-1"
+        className="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-1 [overscroll-behavior:contain]"
         style={{ scrollBehavior: 'auto' }}
       >
         {messages.length === 0 ? (

@@ -2207,6 +2207,71 @@ export async function logCallUpdate(callId: string, status: CallStatus): Promise
 }
 
 // ============================================================
+// Group calls (multi-participant rooms)
+// ============================================================
+
+export async function createGroupCall(hostId: string): Promise<string | null> {
+  const { data } = await supabase
+    .from('group_calls')
+    .insert({ host_id: hostId })
+    .select('id')
+    .single();
+  return (data as { id: string } | null)?.id ?? null;
+}
+
+export async function joinGroupCall(callId: string, userId: string): Promise<boolean> {
+  const { error } = await supabase.from('group_call_members').insert({ call_id: callId, user_id: userId });
+  return !error;
+}
+
+export async function leaveGroupCall(callId: string, userId: string): Promise<void> {
+  await supabase.from('group_call_members').delete().eq('call_id', callId).eq('user_id', userId);
+}
+
+export async function endGroupCall(callId: string): Promise<void> {
+  await supabase.from('group_calls').delete().eq('id', callId);
+}
+
+export async function sendGroupSignal(
+  callId: string,
+  senderId: string,
+  type: import('@/lib/types').GroupCallSignal['type'],
+  payload: RTCSessionDescriptionInit | RTCIceCandidateInit | Record<string, unknown>,
+  targetId?: string | null,
+): Promise<boolean> {
+  const { error } = await supabase.from('group_call_signals').insert({
+    call_id: callId,
+    sender_id: senderId,
+    target_id: targetId ?? null,
+    type,
+    payload: payload as Record<string, unknown>,
+  });
+  return !error;
+}
+
+export async function getGroupCallMembers(callId: string): Promise<Profile[]> {
+  const { data } = await supabase
+    .from('group_call_members')
+    .select('user:profiles!group_call_members_user_id_fkey(id, username, display_name, avatar_url, frame_style, badges)')
+    .eq('call_id', callId);
+  return ((data ?? []) as unknown as Array<{ user: Profile }>).map((r) => r.user);
+}
+
+/** Drop an invite-to-join message into the invitee's DM so their chat rings. */
+export async function sendGroupInvite(conversationId: string, callId: string, inviteeUsername: string): Promise<boolean> {
+  const { data: session } = await supabase.auth.getSession();
+  const token = session.session?.access_token;
+  if (!token) return false;
+  const { res, data } = await chatFetch(token, {
+    action: 'send_message',
+    conversationId,
+    content: `Пользователь приглашает вас в групповой звонок. Зайдите в чат и позвоните, чтобы присоединиться (звонок ${callId}).`,
+  });
+  void inviteeUsername;
+  return res.ok && !!data;
+}
+
+// ============================================================
 // Feels (short vertical videos, max 3 min) & Videos (long-form)
 // ============================================================
 

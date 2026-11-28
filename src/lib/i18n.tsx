@@ -38,6 +38,7 @@ export type TKey =
   | 'post.commentsHeading' | 'post.noCommentsTitle' | 'post.noCommentsSubtitle'
   | 'post.writeComment' | 'post.commentBtn' | 'post.reply' | 'post.replyTo'
   | 'post.cancel' | 'post.back'
+  | 'post.hide' | 'post.unhide' | 'post.hiddenBadge'
   | 'profile.editProfile' | 'profile.following' | 'profile.follow'
   | 'profile.followers' | 'profile.posts' | 'profile.yourPosts' | 'profile.postsLabel'
   | 'profile.joined' | 'profile.notFoundTitle' | 'profile.notFoundSubtitle'
@@ -168,6 +169,7 @@ export type TKey =
   | 'chat.blockError' | 'chat.deleteError' | 'chat.accountNotFound'
   | 'call.incoming' | 'call.ringing' | 'call.connected' | 'call.ended'
   | 'call.accept' | 'call.decline' | 'call.hangup' | 'call.mute' | 'call.micDenied'
+  | 'call.cameraDenied' | 'call.micSwitchFailed' | 'call.groupCall' | 'call.noFriends'
   | 'feels.add' | 'feels.addTitle' | 'feels.addFirst' | 'feels.chooseVideo' | 'feels.chooseVideoHint'
   | 'feels.captionPlaceholder' | 'feels.publish' | 'feels.cancel' | 'feels.errFormat' | 'feels.errTooLong'
   | 'feels.errNotVertical' | 'feels.errUpload' | 'feels.emptyTitle' | 'feels.emptySubtitle'
@@ -186,6 +188,9 @@ export type TKey =
   | 'story.uploadError' | 'story.deleted' | 'story.ago' | 'story.viewStory'
   | 'story.allCaughtUp'
   | 'profile.privateTitle' | 'profile.privateSubtitle'
+  | 'profile.liked' | 'profile.likedHidden' | 'profile.reposts' | 'profile.repostsHidden'
+  | 'profile.noLikedTitle' | 'profile.noLikedSubtitle' | 'profile.noRepostsTitle' | 'profile.noRepostsSubtitle'
+  | 'profile.likesHiddenTitle' | 'profile.likesHiddenSubtitle' | 'profile.repostsHiddenTitle' | 'profile.repostsHiddenSubtitle'
   | 'settings.privacy' | 'settings.privateProfile' | 'settings.privateProfileHint'
   | 'settings.whoCanMessageMe' | 'settings.whoCanMessageHint'
   | 'settings.dmAll' | 'settings.dmFriends' | 'settings.dmSelected' | 'settings.dmNobody'
@@ -213,6 +218,7 @@ export type TKey =
   | 'community.banDuration' | 'community.banPermanent' | 'community.minutes' | 'community.hour'
   | 'community.hours' | 'community.errBanFailed' | 'community.errUnbanFailed'
   | 'feed.recordVoice' | 'feed.voiceAdded' | 'feed.removeVoice' | 'feed.voiceRecording'
+  | 'feed.attachVideo' | 'feed.errVideoFormat' | 'feed.errVideoSize'
   | 'feed.voicePermissionDenied' | 'feed.voiceNotSupported' | 'feed.voiceError' | 'feed.voicePreview'
   | 'post.voiceComment' | 'post.addVoiceComment' | 'post.removeVoiceComment'
   | 'settings.personalInfo' | 'settings.relationshipStatus' | 'settings.age' | 'settings.city'
@@ -786,12 +792,17 @@ const en: Translations = {
   'chat.blockError': 'Failed to block user. Please try again.',
   'call.incoming': 'Incoming call',
   'call.ringing': 'Ringing...',
+  'call.connected': 'Connected',
   'call.ended': 'Call ended',
   'call.accept': 'Accept',
   'call.decline': 'Decline',
   'call.hangup': 'Hang up',
   'call.mute': 'Mute',
   'call.micDenied': 'Microphone access denied.',
+  'call.cameraDenied': 'Camera access denied.',
+  'call.micSwitchFailed': 'Could not switch microphone.',
+  'call.groupCall': 'Group call — {count} participants',
+  'call.noFriends': 'No friends to invite yet.',
   'feels.add': 'Add',
   'feels.addTitle': 'New Feel',
   'feels.addFirst': 'Add your first Feel',
@@ -1494,12 +1505,17 @@ const ru: Translations = {
   'chat.blockError': 'Не удалось заблокировать пользователя. Попробуйте снова.',
   'call.incoming': 'Входящий звонок',
   'call.ringing': 'Вызов...',
+  'call.connected': 'Соединено',
   'call.ended': 'Звонок завершён',
   'call.accept': 'Принять',
   'call.decline': 'Отклонить',
   'call.hangup': 'Завершить',
   'call.mute': 'Микрофон',
   'call.micDenied': 'Доступ к микрофону запрещён.',
+  'call.cameraDenied': 'Доступ к камере запрещён.',
+  'call.micSwitchFailed': 'Не удалось сменить микрофон.',
+  'call.groupCall': 'Групповой звонок — участников: {count}',
+  'call.noFriends': 'Нет друзей для приглашения.',
   'feels.add': 'Добавить',
   'feels.addTitle': 'Новый Feel',
   'feels.addFirst': 'Добавить первый Feel',
